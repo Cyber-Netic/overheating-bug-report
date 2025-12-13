@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>The Sims 4 – Overheating PC & Crash Bug Report</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --card: #ffffff;
+      --accent: #4b7bec;
+      --accent-soft: #dbe4ff;
+      --text-main: #222222;
+      --text-muted: #555555;
+      --border: #e0e0e5;
+      --error: #e74c3c;
+      --mono: "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 12px;
+      padding: 2rem 2.5rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      border: 1px solid var(--border);
+    }
+
+    h1, h2, h3 {
+      margin-top: 0;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      font-size: 0.75rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-right: 0.4rem;
+    }
+
+    section {
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title h2 {
+      font-size: 1.2rem;
+    }
+
+    .section-title span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    ul, ol {
+      padding-left: 1.2rem;
+      margin-top: 0.25rem;
+    }
+
+    li + li {
+      margin-top: 0.15rem;
+    }
+
+    .label {
+      font-weight: 600;
+    }
+
+    .env-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr);
+      gap: 0.35rem 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    .env-label {
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .env-value {
+      word-break: break-word;
+    }
+
+    .highlight-box {
+      border-left: 4px solid var(--accent);
+      background: #f5f7ff;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 0.96rem;
+    }
+
+    .error-box {
+      border-left: 4px solid var(--error);
+      background: #fff5f4;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 0.96rem;
+    }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      background: #f0f0f5;
+      padding: 0.05rem 0.25rem;
+      border-radius: 4px;
+    }
+
+    .meta-list {
+      list-style: none;
+      padding-left: 0;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .meta-list li + li {
+      margin-top: 0.15rem;
+    }
+
+    .attachments-list {
+      margin-top: 0.5rem;
+    }
+
+    .attachments-list li {
+      font-family: var(--mono);
+      font-size: 0.9rem;
+    }
+
+    .footer-note {
+      margin-top: 1.5rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 1.25rem 1rem;
+      }
+      .env-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div>
+        <span class="badge">Bug Report</span>
+        <span class="badge">PC / Game Stability</span>
+      </div>
+      <h1>The Sims 4 – Overheating PC and Crash Issue</h1>
+      <p class="subtitle">
+        Reproducible crashes after several minutes of gameplay, correlated with high system temperature on a custom-built PC.
+      </p>
+      <ul class="meta-list">
+        <li><span class="label">Status:</span> Open</li>
+        <li><span class="label">Priority:</span> High – blocks normal gameplay</li>
+        <li><span class="label">Reported by:</span> QA Tester (end user)</li>
+      </ul>
+    </header>
+
+    <section id="summary">
+      <div class="section-title">
+        <h2>1. Summary</h2>
+      </div>
+      <div class="highlight-box">
+        The Sims 4 consistently crashes to desktop after 5–20 minutes of gameplay on a custom-built Windows PC. 
+        Before the crash, the system becomes very hot and fans ramp up noticeably, indicating a potential overheating or hardware stability issue.
+      </div>
+    </section>
+
+    <section id="environment">
+      <div class="section-title">
+        <h2>2. Environment</h2>
+        <span>(hardware & software)</span>
+      </div>
+      <div class="env-grid">
+        <div class="env-label">Device</div>
+        <div class="env-value">Custom-built desktop PC</div>
+
+        <div class="env-label">Operating System</div>
+        <div class="env-value">Windows 10 / 11 (64-bit) – exact build TBD</div>
+
+        <div class="env-label">CPU</div>
+        <div class="env-value">[CPU model here]</div>
+
+        <div class="env-label">GPU</div>
+        <div class="env-value">[GPU model here]</div>
+
+        <div class="env-label">RAM</div>
+        <div class="env-value">[Total RAM size & speed, e.g. 16 GB DDR4]</div>
+
+        <div class="env-label">Storage</div>
+        <div class="env-value">[SSD/HDD model where The Sims 4 is installed]</div>
+
+        <div class="env-label">Cooling</div>
+        <div class="env-value">[CPU cooler type, number of case fans, etc.]</div>
+
+        <div class="env-label">Monitoring tools</div>
+        <div class="env-value">[e.g. HWMonitor, MSI Afterburner, etc.]</div>
+
+        <div class="env-label">Game</div>
+        <div class="env-value">The Sims 4 – latest version from Origin/EA app (no mods / or: with mods listed below)</div>
+
+        <div class="env-label">Display</div>
+        <div class="env-value">[Resolution, refresh rate]</div>
+      </div>
+    </section>
+
+    <section id="steps">
+      <div class="section-title">
+        <h2>3. Steps to Reproduce</h2>
+      </div>
+      <ol>
+        <li>Start Windows and boot to the desktop.</li>
+        <li>Launch <span class="label">The Sims 4</span> from the EA app / Origin.</li>
+        <li>Load an existing save or start a new game.</li>
+        <li>Play normally for 5–20 minutes (build mode, live mode, camera movement, etc.).</li>
+        <li>Observe that the PC becomes very warm; CPU/GPU fans ramp up significantly.</li>
+        <li>After a short period of high load/temperature, the game suddenly crashes to the desktop without an in-game error message.</li>
+      </ol>
+    </section>
+
+    <section id="expected-actual">
+      <div class="section-title">
+        <h2>4. Expected vs Actual Result</h2>
+      </div>
+      <h3>Expected Result</h3>
+      <p>
+        The game should run stably for extended sessions (1–2 hours or more) without crashing or causing excessive overheating of the PC
+        under normal gameplay conditions.
+      </p>
+
+      <h3>Actual Result</h3>
+      <div class="error-box">
+        After 5–20 minutes of gameplay, the system heats up and The Sims 4 crashes to the desktop.  
+        In some cases, other demanding applications also close or freeze when the PC is under similar load.
+      </div>
+    </section>
+
+    <section id="frequency">
+      <div class="section-title">
+        <h2>5. Reproducibility</h2>
+      </div>
+      <ul>
+        <li><span class="label">Frequency:</span> High – occurs in most play sessions.</li>
+        <li><span class="label">Duration until crash:</span> 5–20 minutes of active gameplay.</li>
+        <li><span class="label">Game modes affected:</span> Live mode, build mode (any active gameplay).</li>
+      </ul>
+    </section>
+
+    <section id="observations">
+      <div class="section-title">
+        <h2>6. Observed Technical Details</h2>
+      </div>
+      <ul>
+        <li>System temperature rises quickly under load (exact CPU/GPU temps to be confirmed via monitoring tool).</li>
+        <li>Case airflow may be limited (possible lack of intake/exhaust fans or blocked vents).</li>
+        <li>There is a suspicion that thermal paste on CPU/GPU or cooling configuration is insufficient.</li>
+        <li>No consistent in-game error dialog appears; crash is silent or only via Windows event logs.</li>
+      </ul>
+    </section>
+
+    <section id="logs">
+      <div class="section-title">
+        <h2>7. Logs & Diagnostics</h2>
+      </div>
+      <p>
+        The following information can be attached to help diagnose the root cause:
+      </p>
+      <ul class="attachments-list">
+        <li>Screenshot: <code>temp-monitor-before-crash.png</code></li>
+        <li>Screenshot: <code>temp-monitor-during-crash.png</code></li>
+        <li>Windows Event Viewer export: <code>event-viewer-sims4-crash.evtx</code></li>
+        <li>DirectX diagnostic report: <code>dxdiag.txt</code></li>
+      </ul>
+      <p>
+        <span class="label">Windows Event Viewer path:</span>  
+        <code>Windows Logs &gt; Application</code> – filter for errors around the time of crash.
+      </p>
+    </section>
+
+    <section id="attempted-fix">
+      <div class="section-title">
+        <h2>8. Attempted Troubleshooting</h2>
+      </div>
+      <ul>
+        <li>Updated GPU drivers to the latest version.</li>
+        <li>Checked Windows updates.</li>
+        <li>Reduced in-game graphics settings (resolution, effects, etc.).</li>
+        <li>Closed background apps (browsers, Discord, etc.).</li>
+        <li>Verified game files through EA app / Origin.</li>
+        <li>(Planned) Open case to inspect dust buildup, fan placement, and thermal paste condition.</li>
+      </ul>
+    </section>
+
+    <section id="suspected-cause">
+      <div class="section-title">
+        <h2>9. Suspected Root Cause</h2>
+      </div>
+      <p>
+        Based on the correlation between rising temperature, loud fans, and crashes, the issue is most likely related to:
+      </p>
+      <ul>
+        <li>Insufficient or degraded CPU/GPU cooling (e.g., dried thermal paste or mis-mounted cooler), and/or</li>
+        <li>Inadequate case airflow (not enough intake/exhaust fans or obstructed airflow path).</li>
+      </ul>
+      <p>
+        The game itself appears to be triggering a heavy sustained load that exposes an underlying hardware or cooling problem.
+      </p>
+    </section>
+
+    <section id="next-steps">
+      <div class="section-title">
+        <h2>10. Recommended Next Steps</h2>
+      </div>
+      <ol>
+        <li>Measure CPU and GPU temperatures under load using a monitoring tool and record values just before a crash.</li>
+        <li>Physically inspect the PC:
+          <ul>
+            <li>Check for dust buildup in fans and heatsinks.</li>
+            <li>Verify that all fans spin correctly.</li>
+            <li>Ensure intake and exhaust fans are positioned for proper airflow.</li>
+          </ul>
+        </li>
+        <li>Reapply high-quality thermal paste on CPU (and GPU if applicable) if overheating is confirmed.</li>
+        <li>Retest The Sims 4 after improving cooling and capture updated temperature and stability data.</li>
+        <li>If crashes persist after hardware inspection, collect full crash logs and attach them to this report.</li>
+      </ol>
+    </section>
+
+    <p class="footer-note">
+      sims4-overheating-bug-report • HTML single-page bug report for portfolio / diagnostics
+    </p>
+  </main>
+</body>
+</html>
