@@ -1,2 +1,2 @@
 # overheating-bug-report
-overheating-bug-report
+Bug-report
