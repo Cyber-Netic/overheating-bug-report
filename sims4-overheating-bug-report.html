@@ -171,6 +171,164 @@
       font-size: 0.9rem;
     }
 
+    .form-card {
+      margin-top: 1.5rem;
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(75, 126, 236, 0.04), rgba(75, 126, 236, 0));
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem 1.5rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-family: var(--sans);
+      font-size: 1rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      background: #fff;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(75, 126, 236, 0.2);
+    }
+
+    .form-group textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .helper-text {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .error-message {
+      color: var(--error);
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .error input,
+    .error textarea {
+      border-color: var(--error);
+      box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+    }
+
+    .error .error-message {
+      display: block;
+    }
+
+    .file-preview {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+      padding: 0.75rem;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      background: #fafbff;
+      font-size: 0.95rem;
+    }
+
+    .file-preview img {
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .file-preview .file-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.75rem 1.25rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.2s ease;
+      box-shadow: 0 10px 25px rgba(75, 126, 236, 0.2);
+    }
+
+    .btn-primary:focus-visible {
+      outline: 3px solid rgba(75, 126, 236, 0.4);
+      outline-offset: 2px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(75, 126, 236, 0.25);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+      box-shadow: 0 6px 16px rgba(75, 126, 236, 0.2);
+    }
+
+    .success-message {
+      color: #1b7f51;
+      background: #e8f6ef;
+      border: 1px solid #c8eadb;
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .success-message.visible {
+      display: block;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
     .footer-note {
       margin-top: 1.5rem;
       font-size: 0.8rem;
@@ -183,6 +341,9 @@
         padding: 1.25rem 1rem;
       }
       .env-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .form-grid {
         grid-template-columns: minmax(0, 1fr);
       }
     }
@@ -205,6 +366,52 @@
         <li><span class="label">Reported by:</span> QA Tester (end user)</li>
       </ul>
     </header>
+
+    <section id="submit-a-bug" class="form-card">
+      <div class="section-title">
+        <h2>Submit a Bug</h2>
+        <span>Share your details so we can help troubleshoot</span>
+      </div>
+      <form id="bug-form" novalidate>
+        <div class="form-grid">
+          <div class="form-group" id="group-date">
+            <label for="date">Date</label>
+            <input type="date" id="date" name="date" required />
+            <div class="error-message">Please select the date of the issue.</div>
+          </div>
+          <div class="form-group" id="group-time">
+            <label for="time">Time</label>
+            <input type="time" id="time" name="time" required />
+            <div class="error-message">Please provide the time of the issue.</div>
+          </div>
+          <div class="form-group" id="group-title">
+            <label for="title">Title</label>
+            <input type="text" id="title" name="title" maxlength="100" required placeholder="Short summary" />
+            <div class="helper-text">Up to 100 characters.</div>
+            <div class="error-message">Please add a short title.</div>
+          </div>
+          <div class="form-group" id="group-description" style="grid-column: 1 / -1;">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" maxlength="3000" required placeholder="What happened? Steps, observations, and any other context."></textarea>
+            <div class="helper-text">Up to 3000 characters.</div>
+            <div class="error-message">Please describe what happened.</div>
+          </div>
+          <div class="form-group" id="group-screenshot" style="grid-column: 1 / -1;">
+            <label for="screenshot">Screenshot attachment</label>
+            <input type="file" id="screenshot" name="screenshot" accept="image/*" />
+            <div class="helper-text">Optional: add an image to illustrate the issue.</div>
+            <div class="file-preview" id="file-preview" style="display: none;">
+              <img src="" alt="Screenshot preview" id="preview-image" />
+              <div class="file-meta" id="file-meta"></div>
+            </div>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn-primary">Submit Bug Report</button>
+          <div class="success-message" id="success-message" aria-live="polite"></div>
+        </div>
+      </form>
+    </section>
 
     <section id="summary">
       <div class="section-title">
@@ -380,5 +587,156 @@
       sims4-overheating-bug-report • HTML single-page bug report for portfolio / diagnostics
     </p>
   </main>
+  <div class="visually-hidden" aria-live="polite" id="sr-success"></div>
+
+  <script>
+    const form = document.getElementById("bug-form");
+    const fileInput = document.getElementById("screenshot");
+    const filePreview = document.getElementById("file-preview");
+    const previewImage = document.getElementById("preview-image");
+    const fileMeta = document.getElementById("file-meta");
+    const successMessage = document.getElementById("success-message");
+    const srSuccess = document.getElementById("sr-success");
+
+    const groups = {
+      date: document.getElementById("group-date"),
+      time: document.getElementById("group-time"),
+      title: document.getElementById("group-title"),
+      description: document.getElementById("group-description"),
+    };
+
+    const formatBytes = (bytes) => {
+      if (bytes === 0) return "0 B";
+      const k = 1024;
+      const sizes = ["B", "KB", "MB", "GB"];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return `${(bytes / Math.pow(k, i)).toFixed(1)} ${sizes[i]}`;
+    };
+
+    const readFileAsDataURL = (file) =>
+      new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+
+    const clearErrors = () => {
+      Object.values(groups).forEach((group) => group.classList.remove("error"));
+    };
+
+    const showError = (field) => {
+      if (groups[field]) {
+        groups[field].classList.add("error");
+      }
+    };
+
+    const validate = () => {
+      clearErrors();
+      let isValid = true;
+      const requiredFields = ["date", "time", "title", "description"];
+
+      requiredFields.forEach((field) => {
+        const input = document.getElementById(field);
+        if (!input.value.trim()) {
+          showError(field);
+          isValid = false;
+        }
+      });
+
+      return isValid;
+    };
+
+    fileInput.addEventListener("change", async (event) => {
+      const file = event.target.files && event.target.files[0];
+
+      if (!file) {
+        filePreview.style.display = "none";
+        previewImage.src = "";
+        fileMeta.textContent = "";
+        return;
+      }
+
+      if (!file.type.startsWith("image/")) {
+        alert("Please upload an image file.");
+        fileInput.value = "";
+        filePreview.style.display = "none";
+        return;
+      }
+
+      const objectUrl = URL.createObjectURL(file);
+      previewImage.src = objectUrl;
+      previewImage.onload = () => URL.revokeObjectURL(objectUrl);
+
+      fileMeta.innerHTML = `<strong>${file.name}</strong><span>${formatBytes(file.size)}</span>`;
+      filePreview.style.display = "flex";
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      successMessage.classList.remove("visible");
+      successMessage.textContent = "";
+      srSuccess.textContent = "";
+
+      if (!validate()) {
+        return;
+      }
+
+      const date = document.getElementById("date").value;
+      const time = document.getElementById("time").value;
+      const title = document.getElementById("title").value.trim();
+      const description = document.getElementById("description").value.trim();
+      const file = fileInput.files && fileInput.files[0];
+
+      let imageData = null;
+      if (file) {
+        try {
+          const base64 = await readFileAsDataURL(file);
+          imageData = {
+            filename: file.name,
+            size: file.size,
+            type: file.type,
+            dataUrl: base64,
+          };
+        } catch (error) {
+          console.error("Error reading file", error);
+        }
+      }
+
+      const createdAt = new Date();
+
+      const fileLabel = `${date || createdAt.toISOString().slice(0, 10)}-${(time || "00:00").replace(":", "")}`;
+
+      const report = {
+        date,
+        time,
+        title,
+        description,
+        userAgent: navigator.userAgent,
+        pageUrl: window.location.href,
+        createdAt: createdAt.toISOString(),
+        screenshot: imageData,
+      };
+
+      const blob = new Blob([JSON.stringify(report, null, 2)], { type: "application/json" });
+      const downloadUrl = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = downloadUrl;
+      link.download = `bug-report-${fileLabel}.json`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(downloadUrl);
+
+      successMessage.textContent = "Bug report generated and downloaded successfully.";
+      successMessage.classList.add("visible");
+      srSuccess.textContent = "Bug report downloaded.";
+
+      form.reset();
+      filePreview.style.display = "none";
+      previewImage.src = "";
+      fileMeta.textContent = "";
+    });
+  </script>
 </body>
 </html>
